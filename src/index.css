@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { overflow-x: hidden; }
+
+.slider-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 100px;
+  transition: background-color 0.8s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- NEW TOP LEFT TEXT STYLES --- */
+.top-left-text {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 30;
+  text-align: left;
+  line-height: 1.2;
+  color: #3e2b22;
+}
+
+.small-text {
+  font-size: 0.9rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.big-text {
+  font-size: 2rem;
+  font-weight: 800;
+  display: block;
+  margin-top: 5px;
+}
+
+/* --- CONTENT --- */
+.content-area { text-align: center; z-index: 20; max-width: 600px; padding: 0 20px; color: #333; }
+.title { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; color: #222; }
+.review-box { background: rgba(255, 255, 255, 0.45); backdrop-filter: blur(12px); padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+.review-text { font-size: 1.1rem; font-style: italic; margin-bottom: 8px; }
+.user-name { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+
+/* --- WHEEL POSITION --- */
+.wheel-wrapper {
+  position: absolute;
+  bottom: -55vw;
+  left: 50%;
+  width: 90vw;
+  height: 90vw;
+  border-radius: 50%;
+  border: 2px dashed rgba(0,0,0,0.08);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wheel-item { position: absolute; top: -60px; left: 50%; width: 180px; transform-origin: 50% calc(45vw + 60px); transition: all 0.5s ease; cursor: pointer; opacity: 0.5; filter: blur(2px); }
+.wheel-item.active-jar { width: 260px; opacity: 1; filter: blur(0); z-index: 10; top: -100px; }
+.wheel-item img { width: 100%; filter: drop-shadow(0 15px 30px rgba(0,0,0,0.25)); }
+.controls { position: absolute; top: 60%; width: 100%; display: flex; justify-content: space-between; padding: 0 40px; pointer-events: none; z-index: 50; }
+.btn { pointer-events: auto; background: white; border: none; width: 60px; height: 60px; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.btn:hover { transform: scale(1.15); }
+
+/* --- GRID SECTION STYLES --- */
+.grid-section { width: 100%; min-height: 100vh; background-color: #f3ece4; padding: 100px 20px; text-align: center; }
+.grid-title { font-size: 3rem; color: #3e2b22; margin-bottom: 10px; font-weight: 800; }
+.grid-subtitle { color: #777; margin-bottom: 60px; font-size: 1.2rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto; }
+
+/* --- THE SPOTLIGHT / GLASS BLUR EFFECT --- */
+/* 1. When hovering the GRID, blur EVERYONE */
+.reviews-grid:hover .review-card {
+  filter: blur(4px);
+  opacity: 0.6;
+  transform: scale(0.98);
+}
+
+/* 2. But... remove blur from the ONE card being hovered */
+.reviews-grid .review-card:hover {
+  filter: blur(0);
+  opacity: 1;
+  transform: scale(1.05) translateY(-10px); /* Pop up */
+  z-index: 10;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.15); /* Stronger shadow */
+}
+
+/* Cards Styling */
+.review-card { 
+  padding: 35px; 
+  border-radius: 20px; 
+  text-align: left; 
+  position: relative; 
+  transition: all 0.4s ease; /* Smooth transition */
+  box-shadow: 0 15px 30px rgba(0,0,0,0.05); 
+  display: flex; flex-direction: column; justify-content: space-between; min-height: 300px; 
+}
+
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+.mascot-icon { font-size: 2rem; opacity: 0.8; }
+.card-title { font-size: 1.3rem; font-weight: 800; line-height: 1.2; width: 85%; }
+.card-text { font-size: 1rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+.stars { color: #FFD700; font-size: 1.1rem; margin-bottom: 15px; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 15px; }
+.card-dark { background: linear-gradient(135deg, #4a3b2a, #2c2119); color: #f5d6b0; }
+.card-dark .card-footer { border-top: 1px solid rgba(255,255,255,0.1); }
+.card-dark .card-text { color: rgba(255,255,255,0.8); }
+.card-light { background: linear-gradient(135deg, #f5d6b0, #e6c59a); color: #3e2b22; }
+.card-light .card-text { color: rgba(62, 43, 34, 0.8); }
+.card-badge { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; padding: 6px 12px; border-radius: 30px; border: 1px solid currentColor; opacity: 0.7; }
+
+/* Mobile Adjustment for Text */
+@media (max-width: 768px) {
+  .top-left-text {
+    position: relative;
+    top: 0; left: 0;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+}
+
+/* --- UPDATE THIS EXISTING CLASS --- */
+.top-left-text {
+  position: absolute;
+  top: 100px; /* Moved down to make room for Navbar */
+  left: 40px;
+  z-index: 30;
+  text-align: left;
+  line-height: 1.2;
+  color: #3e2b22;
+}
+
+/* --- 1. FLOATING NAVBAR STYLES --- */
+.navbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 50px;
+  z-index: 100; /* Above everything */
+}
+
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #222;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.1); /* Subtle pop */
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+
+.nav-item {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #222;
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.nav-item:hover {
+  opacity: 1;
+}
+
+/* Underline Animation */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: #222;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* --- 2. SHOP BUTTON STYLES --- */
+.shop-btn {
+  margin-top: 30px;
+  padding: 16px 45px;
+  border-radius: 50px;
+  border: none;
+  background: #222;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy transition */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shop-btn span {
+  transition: transform 0.3s ease;
+}
+
+.shop-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  background: white;
+  color: #222;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.shop-btn:hover span {
+  transform: translateX(5px) rotate(-10deg); /* Cart icon moves */
+}
+
+/* --- 3. FOOTER STYLES --- */
+.site-footer {
+  background-color: #1a1a1a;
+  color: #f5f5f5;
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.footer-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+  display: inline-block;
+  background: linear-gradient(45deg, #f5d6b0, #e6c59a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.f-link {
+  color: #888;
+  cursor: pointer;
+  transition: color 0.3s, transform 0.3s;
+  font-size: 0.9rem;
+}
+
+.f-link:hover {
+  color: white;
+  transform: translateY(-3px);
+}
+
+.footer-copy {
+  color: #555;
+  font-size: 0.8rem;
+  border-top: 1px solid #333;
+  padding-top: 20px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .navbar { padding: 20px; }
+  .nav-links { display: none; /* Hide links on mobile for cleanliness */ }
+  .shop-btn { padding: 12px 30px; }
+}
